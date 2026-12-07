@@ -1,3 +1,5 @@
+import type { CommentState } from '@/composables/useCommentManagerBase'
+
 export function useCommentManager() {
   const { comments, remove, mountButton } = useCommentManagerBase<CommentState>()
 

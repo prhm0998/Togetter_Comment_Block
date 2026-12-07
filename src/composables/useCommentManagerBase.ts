@@ -1,7 +1,7 @@
 // useBaseCommentManager.ts
 import { isEqual } from 'ohash'
 
-import ExternalUi from '@/components/external/ExternalUi.vue'
+import IgnoreUser from '@/components/external/IgnoreUser.vue'
 import { useContentScriptContext } from '@/composables/useContentScriptContext'
 
 export interface CommentStateBase {
@@ -62,7 +62,7 @@ export function useCommentManagerBase<T extends {
       anchor: el,
       append: 'last',
       onMount: (container) => {
-        appInstance = createApp(ExternalUi, {
+        appInstance = createApp(IgnoreUser, {
           state,
           onClick: () => {
             if (state.prevJudge?.byId) {
@@ -101,7 +101,7 @@ export function useCommentManagerBase<T extends {
     return {
       ignored: byId ||
         bySessionId ||
-        (byWord && (opt.useWordSensitive || opt.useTemporaryWordSensitive)) ||
+        byWord ||
         (byMention && (opt.useMentionSensitive || opt.useTemporaryMentionSensitive)),
       byId,
       bySessionId,
@@ -128,7 +128,7 @@ export function useCommentManagerBase<T extends {
     }
 
     // --- 2. ignored ではない場合 → 完全通常表示で終了 ---
-    if (!ignored || !userOption.value.enabled) {
+    if (!ignored || !userOption.value.enableHideComment) {
       el.style.opacity = ''
       el.style.display = ''
       return
@@ -137,7 +137,7 @@ export function useCommentManagerBase<T extends {
     // --- 3. ignored かつ enabled = true の場合の処理 ---
 
     // hover 表示を使う場合
-    if (userOption.value.useShowOnHover) {
+    if (userOption.value.useCommentShowOnHover) {
       el.style.display = ''
       el.style.opacity = '0.05'
 
@@ -169,15 +169,12 @@ export function useCommentManagerBase<T extends {
     const { id, el } = comment
     const { ignored, byId, byWord, byMention } = judge
 
-    const isHidden = opt.enabled && ignored
+    const isHidden = opt.enableHideComment && ignored
     commentStyling(el, isHidden)
 
     if (byId) upsertId(id)
-    //if (bySessionId) upsertSessionId(id)
-    if (byWord)
-      handleSensitiveUpsert(id, opt.useWordSensitive, opt.useTemporaryWordSensitive)
-    if (byMention)
-      handleSensitiveUpsert(id, opt.useMentionSensitive, opt.useTemporaryMentionSensitive)
+    if (byWord) handleSensitiveUpsert(id, opt.useWordSensitive, opt.useTemporaryWordSensitive)
+    if (byMention) handleSensitiveUpsert(id, opt.useMentionSensitive, opt.useTemporaryMentionSensitive)
   }
 
   const processComment = (comment: T) => {

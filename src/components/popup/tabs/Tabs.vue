@@ -6,12 +6,13 @@ import UserOption from './useroption/UserOption.vue'
 
 export interface TabType {
   key: StorageItemKey
-  name: 'Id' | 'Word' | 'Option'
+  name: 'Id' | 'Word' | 'Title' | 'Option'
 }
 
 const tabs: TabType[] = [
   { key: 'local:Id', name: 'Id' },
   { key: 'local:Word', name: 'Word' },
+  { key: 'local:Title', name: 'Title' },
   { key: 'local:Option', name: 'Option' },
 ]
 
@@ -35,6 +36,8 @@ const activeTab = ref<TabType>(tabs[0])
       <div class="px-2 tab-contentx">
         <IgnoreList v-if="activeTab.key === 'local:Id'" ref="ignoreListRef" :model-value="activeTab" />
         <IgnoreList v-else-if="activeTab.key === 'local:Word'" ref="ignoreListRef" :model-value="activeTab"
+          :regexp="true" :edit="true" />
+        <IgnoreList v-else-if="activeTab.key === 'local:Title'" ref="ignoreListRef" :model-value="activeTab"
           :regexp="true" :edit="true" />
         <UserOption v-else :model-value="activeTab" />
       </div>
