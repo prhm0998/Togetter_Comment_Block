@@ -1,12 +1,12 @@
-import { getHostOnlyPattern, isMatchPattern, sleep } from '@prhm0998/shared/utils'
+import { getHostOnlyPattern, isMatchPattern } from '@prhm0998/shared/utils'
 
 import { setContentScriptContext } from '@/composables/useContentScriptContext'
 
 import App from './App.vue'
 
 const matchesOriginal = [
-  '*://togetter.com/li/*',
-  '*://posfie.com/*/p/*',
+  '*://togetter.com/*',
+  '*://posfie.com/*',
 ]
 
 export default defineContentScript({
@@ -20,15 +20,6 @@ export default defineContentScript({
     if (!isMatch) return
 
     setContentScriptContext(ctx)
-
-    const { state } = useUserOption()
-
-    // 履歴の改変処理を非同期で読み込む
-    sleep(1).then(async () => {
-      if (state.value.useReplaceHistory) {
-        await injectScript('/history-replace.js', { keepInDom: true })
-      }
-    })
 
     const ui = createIntegratedUi(ctx, {
       position: 'inline',

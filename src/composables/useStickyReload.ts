@@ -1,49 +1,49 @@
-import { waitElement } from "@1natsu/wait-element";
+import { waitElement } from '@1natsu/wait-element'
 
-import CommentReload from "@/components/external/CommentReload.vue";
+import CommentReload from '@/components/external/CommentReload.vue'
 
 export default function () {
-  const ctx = useContentScriptContext();
+  const ctx = useContentScriptContext()
   const findReloadButton = () => {
-    return waitElement<HTMLButtonElement>(".ek6gspb4, .ek6gspb5");
-  };
+    return waitElement<HTMLButtonElement>('.ek6gspb4, .ek6gspb5')
+  }
 
   const findSocialFooter = () => {
-    return waitElement("footer.fixed_social_footer > .right");
-  };
+    return waitElement('footer.fixed_social_footer > .right')
+  }
 
   const triggerClickEvent = async () => {
-    const reloadButton = await findReloadButton();
-    reloadButton.click();
-  };
+    const reloadButton = await findReloadButton()
+    reloadButton.click()
+  }
 
   const mountCommentReloadButton = (el: Element) => {
-    let appInstance: ReturnType<typeof createApp> | null = null;
+    let appInstance: ReturnType<typeof createApp> | null = null
 
     const ui = createIntegratedUi(ctx, {
-      position: "inline",
+      position: 'inline',
       anchor: el,
-      append: "last",
+      append: 'last',
       onMount: (container) => {
         appInstance = createApp(CommentReload, {
           onClick: triggerClickEvent,
-        });
-        appInstance.mount(container);
-        return appInstance;
+        })
+        appInstance.mount(container)
+        return appInstance
       },
       onRemove: (app) => {
         if (app) {
-          app.unmount();
+          app.unmount()
         }
       },
-    });
+    })
 
-    ui.mount();
-    return appInstance;
-  };
+    ui.mount()
+    return appInstance
+  }
 
   onMounted(async () => {
-    const footerCollection = await findSocialFooter();
-    mountCommentReloadButton(footerCollection);
-  });
+    const footerCollection = await findSocialFooter()
+    mountCommentReloadButton(footerCollection)
+  })
 }
