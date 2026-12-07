@@ -3,6 +3,9 @@ import { sleep } from '@prhm0998/shared/utils'
 
 export default function useDisableSyncXPost() {
 
+  const { state } = useUserOption()
+  const useDisableSyncXPost = computed(() => state.value.useDisableSyncXPost)
+
   const findSyncXPost = () => {
     return waitElement<HTMLInputElement>('input.e1kofhiq5')
   }
@@ -13,6 +16,6 @@ export default function useDisableSyncXPost() {
   onMounted(async () => {
     const syncXPostInput = await findSyncXPost()
     await sleep(3000)
-    syncXPostInput.checked = !syncXPostInput.checked
+    if (useDisableSyncXPost.value) syncXPostInput.checked = !syncXPostInput.checked
   })
 }
