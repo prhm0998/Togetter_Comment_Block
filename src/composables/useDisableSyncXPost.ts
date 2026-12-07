@@ -11,11 +11,11 @@ export default function useDisableSyncXPost() {
   }
 
   /**
-   * inputの捕捉自体は一瞬で終了するが、しばらく待ってからcheckedを変更しないとサイト側で書き換えられてしまうので3秒ほど待つ
+   * inputの捕捉自体は一瞬で終了するが、しばらく待ってからcheckedを変更しないとサイト側で書き換えられてしまうので少し待つ
    */
   onMounted(async () => {
     const syncXPostInput = await findSyncXPost()
-    await sleep(3000)
-    if (useDisableSyncXPost.value) syncXPostInput.checked = !syncXPostInput.checked
+    await sleep(1000)
+    if (useDisableSyncXPost.value && syncXPostInput.checked) syncXPostInput.click()
   })
 }
