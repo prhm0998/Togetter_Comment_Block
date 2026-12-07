@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconRaiseHandOff, IconPenOff, IconGear } from '@iconify-prerendered/vue-pepicons-pop'
+import { IconRaiseHandOff, IconPenOff, IconGear, IconBookOff } from '@iconify-prerendered/vue-pepicons-pop'
 
 import IgnoreList from './ignorelist/IgnoreList.vue'
 import UserOption from './useroption/UserOption.vue'
@@ -26,9 +26,10 @@ const activeTab = ref<TabType>(tabs[0])
         <li v-for="tab in tabs" :key="tab.key" class="me-2" @click="activeTab = tab">
           <a href="#"
             class="border-b-2 border-transparent dark:hover:text-gray-300 hover:border-gray-300 hover:text-gray-600 inline-flex items-center justify-center p-4 rounded-t-lg select-none">
-            <IconPenOff v-if="tab.name === `Word`" class="mr-2" color="#393f4c" />
-            <IconGear v-if="tab.name === `Option`" class="mr-2" color="#393f4c" />
             <IconRaiseHandOff v-if="tab.name === `Id`" class="mr-2" color="#393f4c" />
+            <IconPenOff v-if="tab.name === `Word`" class="mr-2" color="#393f4c" />
+            <IconBookOff v-if="tab.name === `Title`" class="mr-2" color="#393f4c" />
+            <IconGear v-if="tab.name === `Option`" class="mr-2" color="#393f4c" />
             {{ tab.name }}
           </a>
         </li>
