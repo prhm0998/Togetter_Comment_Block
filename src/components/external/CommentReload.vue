@@ -1,19 +1,35 @@
 <script setup lang="ts">
 import { IconArrowSpin } from '@iconify-prerendered/vue-pepicons-pop'
+
+interface Props {
+  totalIndex: number
+}
+defineProps<Props>()
 </script>
 
 <template>
   <div class="footer-comment-reload">
     <button class="css-1bottj1 reload-button tooltip-btn" data-tooltip="新規コメントを取得">
-      <IconArrowSpin class="reload-icon" />
+      <IconArrowSpin class="reload-icon" /> <span>{{ totalIndex }}</span>
     </button>
   </div>
 </template>
 
 <style>
 .reload-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #6d6969;
 
+  >span {
+    /* ボタン下端からの距離（必要に応じて調整） */
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .reload-icon {

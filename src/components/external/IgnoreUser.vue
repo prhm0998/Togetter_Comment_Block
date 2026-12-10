@@ -13,6 +13,7 @@ const props = defineProps<Props>()
 // Teleport 用 wrapper を保持
 const counterWrapper = ref<HTMLElement | null>(null)
 const buttonWrapper = ref<HTMLElement | null>(null)
+const indexWrapper = ref<HTMLElement | null>(null)
 
 const counterColor = computed(() => {
   const total = props.state.idCountTotal
@@ -43,7 +44,9 @@ const violationRules = computed(() => {
 })
 
 onMounted(() => {
+  const header = props.state.el.querySelector('header')
   const footer = props.state.el.querySelector('footer')
+  if (!header) return
   if (!footer) return
 
   const first = footer.firstElementChild
@@ -72,20 +75,35 @@ onMounted(() => {
     footer.appendChild(b) // fallback
   }
   buttonWrapper.value = b
+
+  // ---------- commentIndex: 日時の左に挿入 ----------
+  const i = document.createElement('div')
+  i.classList.add('wxt-index-wrapper')
+
+  header.prepend(i)
+  indexWrapper.value = i
+
 })
 </script>
 
 <template>
   <div id="WXT-FIELD">
 
-    <!-- 手前に挿入される counter -->
+    <!-- 上部・右 日付の左 commentIndex -->
+    <Teleport v-if="indexWrapper && state.currentIndex && state.totalComments" :to="indexWrapper">
+      <div class="index-state">
+        {{ `#${state.currentIndex}` }}
+      </div>
+    </Teleport>
+
+    <!-- 下部・左にそのidの発言回数 counter -->
     <Teleport v-if="counterWrapper && state.idCountCurrent && state.idCountTotal" :to="counterWrapper">
       <div class="counter-state" :class="counterColor">
         {{ `${state.idCountCurrent} / ${state.idCountTotal}` }}
       </div>
     </Teleport>
 
-    <!-- 後に挿入される button -->
+    <!-- 下部・右 -->
     <Teleport v-if="buttonWrapper" :to="buttonWrapper">
       <div class="comment-action">
         <div v-if="violationRules.length" class="violation-rules">
@@ -104,6 +122,14 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
+.wxt-index-wrapper {
+  font-size: 10px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #262424 !important;
+  margin-right: 4px;
+}
+
 .wxt-counter-wrapper {
   margin-right: auto;
 

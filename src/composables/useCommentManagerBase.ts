@@ -16,6 +16,8 @@ export interface CommentStateBase {
 export interface CommentState extends CommentStateBase {
   idCountCurrent: number
   idCountTotal: number
+  currentIndex: number
+  totalComments: number
 }
 
 export interface CommentJudgeResult {
