@@ -4,7 +4,7 @@ import type { WaitElementCycleCallbacks } from '@prhm0998/shared/utils'
 import { useCommentManager } from '@/composables/useCommentManager'
 
 export function useCommentWatch() {
-  const { add, remove } = useCommentManager()
+  const { add, remove, totalIndex } = useCommentManager()
   const cycler: WaitElementCycleCallbacks<HTMLElement> = {
     onFound: (commentOuter) => {
       watchElement(commentOuter, 'li', (c) => {
@@ -16,6 +16,8 @@ export function useCommentWatch() {
     },
   }
   waitElementCycle(cycler, '.comment_box ul')
+
+  return { totalIndex }
 }
 
 export function useDialogWatch() {

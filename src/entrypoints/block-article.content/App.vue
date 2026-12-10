@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import useDisableSyncXPost from '@/composables/useDisableSyncXPost'
 
-useCommentWatch()
+const { totalIndex } = useCommentWatch()
 useDialogWatch()
-useStickyReload()
+useStickyReload(totalIndex)
 useDisableSyncXPost()
 
 </script>

@@ -2,7 +2,7 @@ import { waitElement } from '@1natsu/wait-element'
 
 import CommentReload from '@/components/external/CommentReload.vue'
 
-export default function () {
+export default function useStickyReload(totalIndex: Ref<number> = ref(0)) {
   const ctx = useContentScriptContext()
   const findReloadButton = () => {
     return waitElement<HTMLButtonElement>('.ek6gspb4, .ek6gspb5')
@@ -26,6 +26,7 @@ export default function () {
       append: 'last',
       onMount: (container) => {
         appInstance = createApp(CommentReload, {
+          totalIndex,
           onClick: triggerClickEvent,
         })
         appInstance.mount(container)
