@@ -72,7 +72,7 @@ const groups: UserOptionGroup[] = [
     options: [
       {
         key: 'useDisableSyncXPost',
-        label: 'デフォルトで書き込みをXにポストしない',
+        label: 'デフォルトでコメントをXにポストしない',
       },
     ],
   },

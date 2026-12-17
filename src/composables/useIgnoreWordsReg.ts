@@ -30,9 +30,17 @@ export default function useIgnoreWordsReg(
       }
     }))
 
+  const getIgnoredWords = (text: string): IgnoreWordReg[] => {
+    const target = option.value.useNormalize ? normalizedWord(text) : text
+    return ignoreWordReg.value.filter(({ regExp }) => {
+      regExp.lastIndex = 0
+      return regExp.test(target)
+    })
+  }
+
   const isIgnoredWord = (text: string): boolean => {
     const target = option.value.useNormalize ? normalizedWord(text) : text
     return ignoreWordReg.value.some(({ regExp }) => regExp.test(target))
   }
-  return { ignoreWordReg, isIgnoredWord }
+  return { ignoreWordReg, isIgnoredWord, getIgnoredWords }
 }

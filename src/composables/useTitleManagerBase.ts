@@ -33,8 +33,8 @@ export function useTitleManagerBase<T extends {
   >()
 
   const { state: userOption } = useUserOption()
-  const { state: ignoreTitle } = useIgnore('local:Title')
-  const { isIgnoredWord: isIgnored } = useIgnoreWordsReg(ignoreTitle, userOption)
+  const { state: ignoreTitle, upsert: upsertTitle } = useIgnore('local:Title')
+  const { isIgnoredWord: isIgnored, getIgnoredWords } = useIgnoreWordsReg(ignoreTitle, userOption)
   const ctx = useContentScriptContext()
 
   // ========= mount =========
@@ -74,12 +74,6 @@ export function useTitleManagerBase<T extends {
     return {
       ignored: byTitle,
     }
-  }
-
-  const handleSensitiveUpsert = (
-  ) => {
-    //if (isPermanent) upsertId(id)
-    //else if (isTemporary) upsertSessionId(id)
   }
 
   const articleStyling = (el: HTMLElement, ignored: boolean) => {
@@ -134,6 +128,10 @@ export function useTitleManagerBase<T extends {
 
     const isHidden = opt.enableHideArticle && ignored
     articleStyling(el, isHidden)
+
+    if (judge.ignored) {
+      getIgnoredWords(article.title).map(m => m.key).forEach(key => upsertTitle(key))
+    }
   }
 
   const processArticle = (article: T) => {
@@ -173,7 +171,6 @@ export function useTitleManagerBase<T extends {
     judgeArticle,
     processArticle,
     bannedProcess,
-    handleSensitiveUpsert,
     articleStyling,
     remove,
   }
