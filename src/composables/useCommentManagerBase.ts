@@ -50,8 +50,8 @@ export function useCommentManagerBase<T extends {
   const { state: userOption } = useUserOption()
   const { state: ignoreId, upsert: upsertId, remove: removeId } = useIgnore('local:Id')
   const { state: ignoreSessionId, upsert: upsertSessionId } = useIgnore('session:Id')
-  const { state: ignoreWord } = useIgnore('local:Word')
-  const { isIgnoredWord } = useIgnoreWordsReg(ignoreWord, userOption)
+  const { state: ignoreWord, upsert: upsertWord } = useIgnore('local:Word')
+  const { isIgnoredWord, getIgnoredWords } = useIgnoreWordsReg(ignoreWord, userOption)
   const ctx = useContentScriptContext()
 
   // ========= mount =========
@@ -177,6 +177,9 @@ export function useCommentManagerBase<T extends {
     if (byId) upsertId(id)
     if (byWord) handleSensitiveUpsert(id, opt.useWordSensitive, opt.useTemporaryWordSensitive)
     if (byMention) handleSensitiveUpsert(id, opt.useMentionSensitive, opt.useTemporaryMentionSensitive)
+    if (byWord) {
+      getIgnoredWords(comment.message).map(m => m.key).forEach(key => upsertWord(key))
+    }
   }
 
   const processComment = (comment: T) => {
